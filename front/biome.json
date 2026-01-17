@@ -1,0 +1,36 @@
+{
+  "$schema": "../node_modules/@biomejs/biome/configuration_schema.json",
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": {
+          "level": "on",
+          "options": {
+            "groups": [
+              ":NODE:",
+              ":BLANK_LINE:",
+              [":PACKAGE:", "!@ckda-cms/core", "!@ckda-cms/core/**"],
+              ":BLANK_LINE:",
+              ["@/env", "@/env/**"],
+              ":BLANK_LINE:",
+              ["@/common", "@/common/**"],
+              ":BLANK_LINE:",
+              ["@ckda-cms/core", "@ckda-cms/core/**"],
+              ":BLANK_LINE:",
+              ["@/model", "@/model/**"],
+              ":BLANK_LINE:",
+              ["@/app", "@/app/**"],
+              ":BLANK_LINE:",
+              ":PATH:"
+            ]
+          }
+        },
+        "useSortedAttributes": "on",
+        "useSortedKeys": "on",
+        "useSortedProperties": "on"
+      }
+    }
+  },
+  "extends": ["../biome.json"],
+  "root": false
+}

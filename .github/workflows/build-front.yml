@@ -1,0 +1,31 @@
+name: Build Front
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'front/**'
+      - 'core/**'
+      - 'api/**'
+      - '.github/workflows/build-front.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'front/**'
+      - 'core/**'
+      - 'api/**'
+      - '.github/workflows/build-front.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+
+      - run: bun install --frozen-lockfile
+
+      - run: bun run --filter @ckda-cms/core build
+
+      - run: bun run --filter front build

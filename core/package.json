@@ -1,0 +1,50 @@
+{
+  "name": "@ckda-cms/core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./user": {
+      "types": "./dist/user.d.ts",
+      "import": "./dist/user.js"
+    },
+    "./model/common": {
+      "types": "./dist/model/common.d.ts",
+      "import": "./dist/model/common.js"
+    },
+    "./model/article": {
+      "types": "./dist/model/article.d.ts",
+      "import": "./dist/model/article.js"
+    }
+  },
+  "typesVersions": {
+    "*": {
+      "user": [
+        "./dist/user.d.ts"
+      ],
+      "model/common": [
+        "./dist/model/common.d.ts"
+      ],
+      "model/article": [
+        "./dist/model/article.d.ts"
+      ]
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write ."
+  },
+  "dependencies": {
+    "arktype": "^2.1.20"
+  },
+  "devDependencies": {
+    "tsup": "^8.5.1"
+  }
+}

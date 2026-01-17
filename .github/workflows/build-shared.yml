@@ -1,0 +1,25 @@
+name: Build Core
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'core/**'
+      - '.github/workflows/build-shared.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'core/**'
+      - '.github/workflows/build-shared.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+
+      - run: bun install --frozen-lockfile
+
+      - run: bun run --filter @ckda-cms/core build

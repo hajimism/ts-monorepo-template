@@ -1,0 +1,26 @@
+import { cn } from './cn'
+import { describe, expect, it } from 'bun:test'
+
+describe.concurrent('cn', () => {
+  it('merges class names', () => {
+    expect(cn('foo', 'bar')).toBe('foo bar')
+  })
+
+  it('handles conditional classes', () => {
+    expect(cn('base', false && 'hidden', true && 'visible')).toBe(
+      'base visible',
+    )
+  })
+
+  it('merges tailwind classes correctly', () => {
+    expect(cn('px-2 py-1', 'px-4')).toBe('py-1 px-4')
+  })
+
+  it('handles undefined and null', () => {
+    expect(cn('foo', undefined, null, 'bar')).toBe('foo bar')
+  })
+
+  it('handles empty input', () => {
+    expect(cn()).toBe('')
+  })
+})
